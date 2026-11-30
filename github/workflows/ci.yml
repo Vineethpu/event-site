@@ -1,0 +1,30 @@
+name: CI pipeline
+on:
+ push:
+  branches: [main]
+ pull_request:
+  branches: [main]
+
+jobs:
+ test: 
+  runs-on: ubuntu-latest
+  steps: 
+   - name: checkout code
+     uses: actions/checkout@v4
+
+   - name: Set up Node.js
+     uses: actions/setup-node@v4
+     with:
+      node-version: "20"
+     
+   - name: Install HTMLHint
+     run: npm install --global htmlhint
+
+   - name: Validate HTML files
+     run: htmlhint "site/*.html"
+
+   - name: Check index.html exists
+     run: test -f site/index.html
+
+   - name: Check index.html has a title
+     run: grep -Eiq '<title>[^<]+</title>' site/index.html 
