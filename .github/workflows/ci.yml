@@ -56,4 +56,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/vineethpu/event-site:${{ github.sha }}
+          tags: ghcr.io/vineethpu/second-devops-demo:${{ github.sha }}
